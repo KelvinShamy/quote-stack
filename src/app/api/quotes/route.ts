@@ -13,7 +13,6 @@ export async function GET() {
 };
 
 export async function POST(req: Request) {
-    // Request and Response are global classes (not from Typescript nor from Next.js)
     try {
         const body = await req.json();
         const text = String(body?.text ?? "").trim();

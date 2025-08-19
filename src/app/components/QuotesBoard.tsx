@@ -1,6 +1,4 @@
 "use client";
-// tells Next.js to run this component in the browser
-// by default Next.js would run this in the server
 
 import { useEffect, useState } from "react";
 
@@ -12,14 +10,12 @@ export default function QuotesBoard() {
     const [loading, setLoading] = useState(true);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
-    // <string | null> === union type ^^.  This state can be either a string or null.
 
     useEffect(() => {
         (async () => {
             try {
                 const res = await fetch("api/quotes", { cache: "no-store" });
                 const data = (await res.json()) as { quotes: Quote[] };
-                // Type assertion ^^ tells TypeScript what shape of JSON we expect.
                 setQuotes(data.quotes);
             } catch {
                 setError("Failed to load quotes");
@@ -66,7 +62,6 @@ export default function QuotesBoard() {
             });
             if (!res.ok) throw new Error (await res.text())
             const data = (await res.json()) as { quotes: Quote[] };
-            // Type assertion ^^  tells TypeScript what shape of JSON we expect.
             setQuotes(data.quotes);
             
         } catch (e: unknown) {
